@@ -1,22 +1,10 @@
-// Importa as funções do Playwright
 const { test, expect } = require('@playwright/test');
 
-// Define o nome do teste
 test('Login com sucesso', async ({ page }) => {
-  
-  // Abre o navegador nessa URL
   await page.goto('https://www.saucedemo.com');
-  
-  // Encontra o campo com id "user-name" e digita o valor
   await page.fill('#user-name', 'standard_user');
-  
-  // Encontra o campo com id "password" e digita o valor
   await page.fill('#password', 'secret_sauce');
-  
-  // Encontra o botão com id "login-button" e clica
   await page.click('#login-button');
-  
-  // Verifica se a URL mudou para a página de produtos
   await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
 });
 
